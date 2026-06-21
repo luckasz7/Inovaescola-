@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InovaEscola</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            background: var(--background);
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media (min-width: 440px) {
+            .phone-container {
+                height: 850px;
+                margin: 20px 0;
+                border-radius: 40px;
+                border: 12px solid #1e293b;
+            }
+        }
+
+        .status-bar {
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 12px;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 25px 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .user-info h2 { font-size: 18px; font-weight: 600; }
+        .user-info p { font-size: 12px; opacity: 0.9; }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 90px;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        h3 { font-size: 16px; margin-bottom: 15px; font-weight: 600; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .subject-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .subject-row:last-child { border: none; }
+        
+        .grade-badge {
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .grade-good { color: var(--secondary); background: #ecfdf5; }
+        .grade-bad { color: #ef4444; background: #fef2f2; }
+
+        .activity-card { border-left: 5px solid var(--primary-light); }
+        .activity-card.urgent { border-left-color: #ef4444; }
+        
+        .tag { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; }
+        .tag-work { background: #fee2e2; color: #ef4444; }
+        .tag-task { background: #e0f2fe; color: #0369a1; }
+
+        .book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .book-card { background: var(--card-bg); border-radius: var(--radius); padding: 12px; border: 1px solid var(--border); text-align: center; }
+        .book-cover { height: 110px; border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; background: linear-gradient(135deg, #64748b, #475569); }
+        
+        .btn-read { width: 100%; padding: 6px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 12px; cursor: pointer; margin-top: 5px; }
+
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 70px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            font-size: 10px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .nav-item i { font-size: 20px; margin-bottom: 4px; }
+        .nav-item.active { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <div class="status-bar">
+            <span>09:41</span>
+            <div><i class="fa-solid fa-wifi"></i></div>
+        </div>
+
+        <header class="app-header">
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="user-info">
+                    <h2>Pedro Lucas</h2>
+                    <p>InovaEscola • Matrícula: Nº 2026109842</p>
+                    <p>3º Ano - Ensino Médio</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div id="tab-home" class="tab-content active">
+                <h3>Frequência Geral</h3>
+                <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Presença nas Aulas</span>
+                    <strong style="font-size: 24px; color: var(--primary);">92%</strong>
+                </div>
+
+                <h3>Notas do Boletim</h3>
+                <div class="card">
+                    <div class="subject-row"><span>Matemática</span><span class="grade-badge grade-good">8.5</span></div>
+                    <div class="subject-row"><span>Língua Portuguesa</span><span class="grade-badge grade-good">9.0</span></div>
+                    <div class="subject-row"><span>Física</span><span class="grade-badge grade-bad">5.5</span></div>
+                </div>
+            </div>
+
+            <div id="tab-atividades" class="tab-content">
+                <h3>Atividades dos Professores</h3>
+                <div class="card activity-card urgent">
+                    <div style="display: flex; justify-content: space-between;">
+                        <h4>Revolução Industrial</h4>
+                        <span class="tag tag-work">Trabalho</span>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin: 5px 0;">Prof. Marcos (História) - Enviar resenha crítica.</p>
+                    <small style="color: #ef4444;">Entrega: Amanhã</small>
+                </div>
+            </div>
+
+            <div id="tab-livros" class="tab-content">
+                <h3>Biblioteca de Livros</h3>
+                <div class="book-grid">
+                    <div class="book-card">
+                        <div class="book-cover"><i class="fa-solid fa-book"></i></div>
+                        <div style="font-size: 12px; font-weight: 600;">Dom Casmurro</div>
+                        <button class="btn-read" onclick="alert('Abrindo livro...')">Ler</button>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover" style="background: linear-gradient(135deg, #0f766e, #14b8a6);"><i class="fa-solid fa-calculator"></i></div>
+                        <div style="font-size: 12px; font-weight: 600;">Matemática V3</div>
+                        <button class="btn-read" onclick="alert('Baixando PDF...')">Baixar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-redacao" class="tab-content">
+                <h3>Módulo Redação</h3>
+                <div class="card">
+                    <h4>Tema da Semana:</h4>
+                    <p style="font-size: 13px; margin: 5px 0; font-weight: 500;">"Caminhos para combater a evasão escolar"</p>
+                    <button class="btn-read" style="background: #1e293b;">Enviar Texto</button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="nav-bar">
+            <button class="nav-item active" onclick="switchTab('tab-home', this)"><i class="fa-solid fa-house"></i>Início</button>
+            <button class="nav-item" onclick="switchTab('tab-atividades', this)"><i class="fa-solid fa-file-invoice"></i>Atividades</button>
+            <button class="nav-item" onclick="switchTab('tab-livros', this)"><i class="fa-solid fa-book-open"></i>Livros</button>
+            <button class="nav-item" onclick="switchTab('tab-redacao', this)"><i class="fa-solid fa-pen-nib"></i>Redação</button>
+        </nav>
+    </div>
+
+    <script>
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
